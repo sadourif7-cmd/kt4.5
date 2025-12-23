@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академия Кибербезопасности "Щит"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #0d1f0d;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #1a331a;
+            color: #ffffff;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #2ecc71;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #2ecc71;
+        }
+
+        .hero {
+            background-color: #1a331a;
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 60px;
+            border-bottom: 1px solid #2ecc71;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #c0e0c0;
+        }
+
+        .courses {
+            padding: 80px 0;
+            background-color: #0d1f0d;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #2ecc71;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #a0c0a0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: #1a331a;
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid #2a4d2a;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+        }
+
+        .course-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #2ecc71;
+        }
+
+        .course-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .course-card p {
+            color: #c0e0c0;
+            margin-bottom: 20px;
+        }
+
+        .course-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .course-features li {
+            color: #a0c0a0;
+            margin-bottom: 8px;
+            font-size: 14px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .course-features li::before {
+            content: "✓";
+            color: #2ecc71;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #1a331a;
+            color: #ffffff;
+            padding: 40px 0 30px;
+            border-top: 2px solid #2ecc71;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: #2ecc71;
+        }
+
+        .footer-info {
+            color: #a0c0a0;
+            font-size: 14px;
+        }
+
+        .copyright {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2a4d2a;
+            color: #7a9a7a;
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .course-card {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 110px 0 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Академия <span>ЩИТ</span></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Стань специалистом по кибербезопасности</h1>
+            <p>Мы готовим профессионалов для защиты цифровой инфраструктуры от современных угроз. Получите востребованные навыки и начните карьеру в IT-безопасности.</p>
+        </div>
+    </section>
+
+    <section class="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши программы</h2>
+                <p>Полный спектр курсов по кибербезопасности для начинающих и опытных специалистов</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon">🔒</div>
+                    <h3>Основы безопасности</h3>
+                    <p>Базовый курс по защите информации и сетевой безопасности для начинающих</p>
+                    <ul class="course-features">
+                        <li>Основы криптографии</li>
+                        <li>Защита сетей</li>
+                        <li>Безопасность ОС</li>
+                        <li>Правовые аспекты</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🛡️</div>
+                    <h3>Этичный хакинг</h3>
+                    <p>Обучение методам тестирования на проникновение и поиска уязвимостей</p>
+                    <ul class="course-features">
+                        <li>Тестирование на проникновение</li>
+                        <li>Анализ уязвимостей</li>
+                        <li>Социальная инженерия</li>
+                        <li>Сертификация CEH</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🔐</div>
+                    <h3>Криптография</h3>
+                    <p>Изучение методов шифрования данных и защиты информации</p>
+                    <ul class="course-features">
+                        <li>Симметричное шифрование</li>
+                        <li>Асимметричные алгоритмы</li>
+                        <li>Цифровые подписи</li>
+                        <li>Квантовая криптография</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🌐</div>
+                    <h3>Защита сетей</h3>
+                    <p>Настройка и администрирование систем защиты корпоративных сетей</p>
+                    <ul class="course-features">
+                        <li>Firewall и IPS/IDS</li>
+                        <li>VPN и безопасные туннели</li>
+                        <li>Мониторинг трафика</li>
+                        <li>Анализ пакетов</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🕵️</div>
+                    <h3>Киберрасследования</h3>
+                    <p>Методы расследования киберпреступлений и компьютерной криминалистики</p>
+                    <ul class="course-features">
+                        <li>Компьютерная криминалистика</li>
+                        <li>Анализ вредоносного ПО</li>
+                        <li>Сбор цифровых доказательств</li>
+                        <li>Судебная экспертиза</li>
+                    </ul>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">☁️</div>
+                    <h3>Облачная безопасность</h3>
+                    <p>Защита облачных инфраструктур и контейнеризованных приложений</p>
+                    <ul class="course-features">
+                        <li>Безопасность AWS/Azure/GCP</li>
+                        <li>Контейнеризация и Docker</li>
+                        <li>DevSecOps практики</li>
+                        <li>IAM и управление доступом</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <div class="footer-logo">Академия <span>ЩИТ</span></div>
+                    <div class="footer-info">
+                        г. Москва, ул. Информационная, 42<br>
+                        Телефон: +7 (495) 987-65-43<br>
+                        Email: info@shield-academy.ru
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Академия Кибербезопасности "Щит". Все права защищены.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
